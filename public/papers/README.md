@@ -1,4 +1,4 @@
-# Blog PDFs
+# Blog PDFs (served at /papers/)
 
 1. Put PDF files in this folder.
 2. Add an entry to `data/blog.json` with `"pdf"` set to the exact filename.

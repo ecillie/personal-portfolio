@@ -9,7 +9,7 @@ This project keeps editable content separate from layout code so any LLM—or a 
 - **Resume list:** `data/resumes.ts`
 - **Resume PDF files:** `public/resumes/`
 - **Experience timeline:** `data/experience.ts`
-- **Blog posts:** `data/blog.json` (PDF files go in `public/blog/`)
+- **Blog posts:** `data/blog.json` (PDF files go in `public/papers/`)
 
 ## Updating a featured project
 
@@ -55,7 +55,7 @@ Every post is one entry in `data/blog.json`. Posts appear newest first on `/blog
 }
 ```
 
-- **PDF post:** copy the file into `public/blog/` and set `"pdf"` to its exact filename.
+- **PDF post:** copy the file into `public/papers/` and set `"pdf"` to its exact filename.
 - **Text post:** replace `"pdf"` with `"body"`, a list of blocks: a plain string is a paragraph, `{ "heading": "..." }` starts a section, and `{ "list": ["...", "..."] }` is a bulleted list.
 - `topics` power the filter buttons on the Blog page; `skills` show as technical-skill tags.
 - Add `"draft": true` to preview a post with `npm run dev` without publishing it.

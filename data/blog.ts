@@ -1,6 +1,6 @@
 /**
  * Blog posts live in data/blog.json — edit that file, not this one.
- * PDF posts set "pdf" to a filename in public/blog/; text posts provide a "body" instead.
+ * PDF posts set "pdf" to a filename in public/papers/; text posts provide a "body" instead.
  * See CONTENT_GUIDE.md for the full format.
  */
 import blogData from './blog.json';

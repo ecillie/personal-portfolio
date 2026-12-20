@@ -26,13 +26,13 @@ test('blog slugs are unique', () => {
   assert.equal(new Set(slugs).size, slugs.length);
 });
 
-test('each blog post has either a PDF in public/blog or a text body', () => {
+test('each blog post has either a PDF in public/papers or a text body', () => {
   for (const post of posts) {
     const hasPdf = post.pdf !== undefined;
     const hasBody = post.body !== undefined;
     assert.ok(hasPdf !== hasBody, `${post.slug}: set exactly one of "pdf" or "body"`);
     if (hasPdf) {
-      assert.ok(existsSync(new URL(`../public/blog/${post.pdf}`, import.meta.url)), `${post.slug}: public/blog/${post.pdf} not found`);
+      assert.ok(existsSync(new URL(`../public/papers/${post.pdf}`, import.meta.url)), `${post.slug}: public/papers/${post.pdf} not found`);
     } else {
       assert.ok(Array.isArray(post.body), `${post.slug}: "body" must be a list`);
       for (const block of post.body as unknown[]) {
