@@ -632,11 +632,11 @@ function BlogPostPage() {
         ) : (
           <>
             <div className="blog-pdf-actions">
-              <a className="text-link" href={`/blog/${post.pdf}`} target="_blank" rel="noreferrer">Open in new tab <span aria-hidden="true">↗</span></a>
-              <a className="text-link" href={`/blog/${post.pdf}`} data-log-label={`Download ${post.title} PDF`} download>Download PDF <span aria-hidden="true">↓</span></a>
+              <a className="text-link" href={`/papers/${post.pdf}`} target="_blank" rel="noreferrer">Open in new tab <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={`/papers/${post.pdf}`} data-log-label={`Download ${post.title} PDF`} download>Download PDF <span aria-hidden="true">↓</span></a>
             </div>
             <Suspense fallback={<div className="pdf-viewer"><p className="pdf-loading">Loading PDF…</p></div>}>
-              <PdfViewer src={`/blog/${post.pdf}`} title={post.title} />
+              <PdfViewer src={`/papers/${post.pdf}`} title={post.title} />
             </Suspense>
           </>
         )}
