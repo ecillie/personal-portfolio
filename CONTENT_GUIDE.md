@@ -4,7 +4,7 @@ This project keeps editable content separate from layout code so any LLM—or a 
 
 ## Most common edits
 
-- **Profile links, homepage overview, bio, interests, and grouped skills:** `data/site.ts`
+- **Profile links, homepage intro, bio, and grouped skills:** `data/site.ts`
 - **Featured projects, case-study content, and additional projects:** `data/projects.ts`
 - **Resume list:** `data/resumes.ts`
 - **Resume PDF files:** `public/resumes/`
@@ -13,11 +13,11 @@ This project keeps editable content separate from layout code so any LLM—or a 
 
 ## Updating a featured project
 
-In `data/projects.ts`, find the project by its `slug`. The short `problemSummary`, `buildSummary`, and `takeaway` fields power the scannable project card. The longer `overview`, `problem`, `approach`, `implementation`, `results`, and `status` fields power the case study. Add a `github` or `demo` URL only when it has been verified.
+In `data/projects.ts`, find the project by its `slug`. `shortDescription` and `focus` power the project rows on the homepage and Projects page. `problem`, `approach`, `implementation`, `results`, and `status` fill in the case study. Add a `github` or `demo` URL only when it has been verified.
 
 The same record automatically powers:
 
-- the homepage project card;
+- the homepage project row;
 - the Projects page;
 - the project detail page;
 - page title and description metadata.
