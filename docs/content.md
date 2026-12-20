@@ -1,6 +1,6 @@
-# Portfolio content guide
+# Updating content
 
-This project keeps editable content separate from layout code so any LLM—or a person—can update it safely.
+This project keeps editable content separate from layout code so any LLM or person can update it safely.
 
 ## Most common edits
 
@@ -63,4 +63,4 @@ Every post is one entry in `data/blog.json`. Posts appear newest first on `/blog
 
 ## Prompt for another LLM
 
-> Update only the content files described in CONTENT_GUIDE.md. Preserve their TypeScript shape, avoid changing layout code, and run `npm run build` after editing.
+> Update only the content files described in docs/content.md. Preserve their TypeScript shape, avoid changing layout code, and run `npm run build` after editing.
