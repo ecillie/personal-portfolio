@@ -14,74 +14,30 @@ export const siteContent = {
   company: 'LexisNexis Risk Solutions',
   location: 'Atlanta, GA',
 
-  eyebrow: 'Software Engineer · Data · Aviation · Hockey',
-  heroTitle: 'Evan Cillie',
-  heroRole: 'Software Engineer',
+  tagline: 'Software Engineer',
   shortBio:
-    'I build software, automation, and data products that make complex systems easier to understand and operate—at work and across aviation and hockey analytics.',
+    'Evan Cillie is a software engineer at LexisNexis Risk Solutions who also builds aviation and hockey analytics projects.',
 
-  atAGlance: [
-    {
-      label: 'Now',
-      value: 'Software Engineer I',
-      detail: 'LexisNexis Risk Solutions · Technology Accelerate Graduate Program',
-    },
-    {
-      label: 'Education',
-      value: 'Computer Science + Economics',
-      detail: 'Union College · Cum laude · Departmental honors in both fields',
-    },
-    {
-      label: 'Focused on',
-      value: 'Systems + applied analytics',
-      detail: 'Software engineering · data and ML · aviation · hockey',
-    },
-    {
-      label: 'Core stack',
-      value: 'Python · Java · React',
-      detail: 'Spring Boot · FastAPI · SQL · PostgreSQL · Docker',
-    },
+  intro: [
+    'I’m a software engineer at LexisNexis Risk Solutions, where I work on CI/CD automation, an AI agent that explains legacy codebases, and Grafana dashboards for product and operational metrics.',
+    'Most of my own projects start with a simple question about aviation or hockey. What happens to airfares when a low-cost carrier leaves a route? Do NHL players really play better in a contract year? I try to answer questions like these with data.',
   ],
+  education: 'Union College, B.S. in Computer Science and B.A. in Economics, cum laude, 2026',
 
-  aboutTitle: 'Curiosity turned into a technical career.',
-  aboutIntro:
-    'A software engineer who likes following a hard question all the way from data and system design to a useful working product.',
-  homeAboutParagraphs: [
-    'I began college studying history and political science, then moved toward quantitative coursework and computer science when I realized how much I missed mathematical problem-solving.',
-    'Today, I work at LexisNexis Risk Solutions on CI/CD automation, development-lifecycle improvements, internal AI tooling, and operational visibility.',
-    'Outside work, I apply the same systems mindset to aviation economics and operations, flight data, and hockey analytics—fields I have spent years learning from the inside.',
-  ],
+  aboutTitle: 'About me',
+  aboutIntro: 'Background, current work, and the aviation and hockey interests behind my projects.',
   bioParagraphs: [
-    'I began college studying history and political science, but quickly realized that I missed the analytical thinking and problem solving that came with mathematics. Quantitative and logic-based coursework led me to computer science, where I found a way to break complex problems into useful systems and keep improving how they work.',
-    'In my current role at LexisNexis Risk Solutions, I work on CI/CD automation, software development lifecycle improvements, internal AI-powered tools, and operational dashboards. The work brings together two things that motivate me: making teams more effective through technology and continuously learning new systems and approaches.',
-    'Hockey and aviation are two of my biggest interests outside work. I have played ice hockey since I was six and have stayed close to the game through team operations and analytics. In aviation, seasonal airport operations experience and economics research give me a practical and analytical lens for the software and data projects I build.',
+    'I studied Computer Science and Economics at Union College (GPA 3.6, cum laude, departmental honors in both). I started in history and political science, then moved toward quantitative coursework and computer science after realizing how much I valued mathematical problem solving.',
+    'At LexisNexis Risk Solutions I am in the Technology Accelerate Graduate Program, working on CI/CD automation, software development lifecycle improvements, an AI agent for legacy codebases, and operational dashboards. I interned at the company in summer 2025, working on Azure Blob Storage performance, Java testing, and an Excel export feature.',
+    'Hockey and aviation drive most of my side projects. I have played ice hockey since I was six and served as a student manager for Union’s Division I men’s team. In aviation, I worked seasonally as a line service technician at Nantucket Memorial Airport from 2023 to 2025 and wrote my honors thesis on airline competition.',
   ],
-  interests: ['Software Engineering', 'Data & Analytics', 'Aviation', 'Hockey'],
 
   skillGroups: [
-    {
-      label: 'Languages',
-      items: ['Python', 'Java', 'SQL', 'JavaScript', 'TypeScript'],
-    },
-    {
-      label: 'Application development',
-      items: ['React', 'Spring Boot', 'FastAPI', 'SQLAlchemy', 'Maven'],
-    },
-    {
-      label: 'Data & machine learning',
-      items: ['pandas', 'NumPy', 'scikit-learn', 'statsmodels', 'Matplotlib', 'Econometrics'],
-    },
-    {
-      label: 'Databases & delivery',
-      items: ['PostgreSQL', 'SQLite', 'Docker', 'Git', 'GitHub Actions', 'CI/CD'],
-    },
-    {
-      label: 'AI, cloud & analytics',
-      items: ['LangGraph', 'Azure Blob Storage', 'Grafana', 'Tableau', 'Excel'],
-    },
+    { label: 'Languages', items: ['Python', 'Java', 'SQL', 'JavaScript', 'TypeScript'] },
+    { label: 'Data platforms', items: ['Databricks', 'PySpark', 'Delta Lake', 'PostgreSQL', 'SQLite'] },
+    { label: 'Building apps', items: ['React', 'Spring Boot', 'FastAPI', 'SQLAlchemy', 'Maven'] },
+    { label: 'Data and ML', items: ['pandas', 'NumPy', 'scikit-learn', 'statsmodels', 'Matplotlib', 'Econometrics'] },
+    { label: 'Delivery', items: ['Docker', 'Git', 'GitHub Actions', 'CI/CD', 'Linux'] },
+    { label: 'AI, cloud and dashboards', items: ['LangGraph', 'Azure Blob Storage', 'Grafana', 'Tableau', 'Excel'] },
   ],
-
-  currentTitle: 'Engineering practical improvements across the delivery lifecycle.',
-  currentText:
-    'At LexisNexis Risk Solutions, I collaborate on release automation, AI-assisted codebase understanding, and dashboards that improve product and operational visibility.',
 };
