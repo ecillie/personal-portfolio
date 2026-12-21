@@ -47,19 +47,20 @@ export const projects: Project[] = [
     problem:
       'Most research on low-cost carriers studies market entry. This project examines exit: what happens to fares and competition when that pressure is removed.',
     approach:
-      'The thesis used DOT DB1B fare data from 2021 Q1 to 2023 Q4 and a difference-in-differences model comparing treated Albany routes with control routes from Syracuse, with parallel-trends and spillover robustness tests. The expanded project combines T-100, DB1B, and On-Time Performance data, matches each exit with comparable control routes, and builds nine-quarter event windows: four quarters before, the exit quarter, and four after.',
+      'The thesis used DOT DB1B fare data from 2021 Q1 to 2023 Q4 and a difference-in-differences model comparing treated Albany routes with control routes from Syracuse, with parallel-trends and spillover robustness tests. The expanded project combines T-100, DB1B, and On-Time Performance data, matches each Frontier, Spirit, and Allegiant exit with comparable control routes, and builds nine-quarter event windows: four quarters before, the exit quarter, and four after.',
     implementation: [
       'Built route-quarter panels from multiple large BTS datasets.',
       'Detected eligible carrier-route exits and constructed matched control markets.',
       'Preserved marketing versus operating carrier attribution through explicit crosswalks.',
       'Ran difference-in-differences, event-study, spillover, and robustness analyses.',
+      'Scored airlines on a business-model spectrum built from six indices and 20 product and organizational measures.',
     ],
     results:
-      'The Albany thesis found an approximately 7.15% fare increase relative to matched Syracuse routes after Frontier exited, consistent in magnitude with findings on low-cost carrier entry. The expanded analysis tests whether the pattern holds across more exits.',
+      'The Albany thesis found an approximately 7.15% fare increase relative to matched Syracuse routes after Frontier exited, consistent in magnitude with findings on low-cost carrier entry. The expanded study covers 87 Frontier, Spirit, and Allegiant route exits from 2021 to 2025. After an exit, average fares rose by about 0.10 to 0.16 log points relative to matched control routes, depending on the specification, while passengers and departures fell. These are descriptive comparisons: the control design does not establish causal identification.',
     status:
-      'The expanded dataset and matched event-study workflow are under active development and validation.',
-    technologies: ['Python', 'pandas', 'NumPy', 'statsmodels', 'SQL', 'BTS T-100', 'DB1B', 'On-Time Performance Data', 'Matplotlib'],
-    github: 'https://github.com/ecillie/airline-route-exit-analysis',
+      'The 87-exit matched event study, the thesis robustness checks, the business-model scores, and a combined flight panel linking On-Time, T-100, DB1B, and exit data are built.',
+    technologies: ['Python', 'pandas', 'NumPy', 'statsmodels', 'SciPy', 'Matplotlib', 'BTS T-100', 'DB1B', 'On-Time Performance Data'],
+    github: 'https://github.com/ecillie/airline-route-exit-pricing',
   },
   {
     slug: 'fbo-operations-platform',
@@ -100,25 +101,40 @@ export const projects: Project[] = [
   },
   {
     slug: 'nhl-contract-valuation',
-    title: 'NHL Contract Valuation',
+    title: 'NHL Player and Contract Value',
     shortDescription:
-      'Full-stack application that compares NHL contracts with machine-learning estimates of player value.',
+      'Full-stack NHL analytics application that tracks player performance, contracts, and team cap data, and uses machine learning to project each skater’s next-season value.',
     focus: ['Full-stack ML', 'Hockey analytics'],
     problem:
-      'Contract value depends on position, performance, contract timing, advanced metrics, and the salary-cap environment. Forwards, defensemen, and goalies have different statistical profiles, so useful estimates need consistent historical data and separate models.',
+      'Judging whether a contract is worth its cap hit starts with a consistent measure of what a player contributes. That measure needs clean historical statistics, contract, and salary-cap data from several public sources, joined at the player-season level.',
     approach:
-      'Data pipelines load player, contract, salary, and performance data into PostgreSQL. Position-specific scikit-learn pipelines produce model artifacts, FastAPI serves analysis and prediction endpoints, and a React interface compares actual and expected cap hit by season.',
+      'Ingestion pipelines load NHL, MoneyPuck, CapSpace, and AHL data into PostgreSQL. Each player-season gets a hockey value: Game Score per 60 above replacement multiplied by time-on-ice hours. A gradient-boosted scikit-learn model projects next-season hockey value for skaters. FastAPI serves the data and projections to a React and TypeScript interface, and Terraform deploys the stack to Azure in separate nonprod and prod environments.',
     implementation: [
-      'Ingested public NHL performance, advanced-statistics, contract, and salary data.',
-      'Modeled players, contracts, seasons, and positions in PostgreSQL with SQLAlchemy.',
-      'Trained and served separate forward, defenseman, and goalie valuation models.',
-      'Connected the prediction API to a searchable React interface and containerized the stack with Docker.',
+      'Ingested player statistics, rosters, contracts, and schedules from NHL, MoneyPuck, CapSpace, and AHL feeds.',
+      'Modeled players, contracts, seasons, and teams in PostgreSQL with SQLAlchemy and Alembic migrations.',
+      'Trained a gradient-boosted skater model on replacement-level features to project next-season hockey value.',
+      'Deployed the API and ingestion job as Docker containers on Azure Container Apps and the React frontend on Azure Static Web Apps, with releases through GitHub Actions.',
     ],
     results:
-      'The application produces position-specific cap-hit estimates and exposes season-by-season actual versus expected comparisons through its API and interface.',
+      'Player pages show current hockey value, the next-season projection, contract and cap-hit history, and season-by-season statistics. Team pages show rosters, contracts, and cap totals.',
     status:
-      'Data collection, database infrastructure, model training, prediction APIs, automated tests, Docker setup, and the player interface are implemented. Model refinement continues.',
-    technologies: ['Python', 'FastAPI', 'scikit-learn', 'pandas', 'PostgreSQL', 'SQLAlchemy', 'React', 'Vite', 'Docker', 'NHL API'],
+      'Version 1.0.3 runs on Azure as of December 2026. Planned work includes scheduled data updates and salary and contract-value models that compare projected value with cap hit.',
+    technologies: [
+      'Python',
+      'FastAPI',
+      'scikit-learn',
+      'pandas',
+      'PostgreSQL',
+      'SQLAlchemy',
+      'Alembic',
+      'React',
+      'TypeScript',
+      'Vite',
+      'Docker',
+      'Terraform',
+      'Azure',
+      'GitHub Actions',
+    ],
     github: 'https://github.com/ecillie/hockey-analytics',
   },
 ];
