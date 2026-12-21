@@ -16,21 +16,11 @@ const navigation = [
   { label: 'Resume', to: '/resume' },
 ];
 
-/** Colour a chip by subject so the page reads at a glance. */
-function chipTone(label: string) {
-  const text = label.toLowerCase();
-  if (/aviation|airport|airline|flight/.test(text)) return 'tone-sky';
-  if (/hockey|nhl/.test(text)) return 'tone-amber';
-  if (/econom|research/.test(text)) return 'tone-green';
-  if (/machine|ml|data|analytics/.test(text)) return 'tone-violet';
-  return 'tone-indigo';
-}
-
 function Chips({ items }: { items: string[] }) {
   if (items.length === 0) return null;
   return (
     <ul className="chips">
-      {items.map((item) => <li className={chipTone(item)} key={item}>{item}</li>)}
+      {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
   );
 }
@@ -193,7 +183,9 @@ function HomePage() {
             <a className="button" href={profileLinks.github} target="_blank" rel="noreferrer">GitHub</a>
             <a className="button" href={profileLinks.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
-          {siteContent.intro.map((paragraph) => <p className="intro-text" key={paragraph}>{paragraph}</p>)}
+          <div className="intro-text">
+            {siteContent.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
         </div>
       </section>
 
