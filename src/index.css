@@ -191,6 +191,42 @@ section[id] { scroll-margin-top: 80px; }
 .pdf-progress { height: 2px; margin-top: .5rem; background: var(--rule); }
 .pdf-progress span { display: block; height: 100%; background: var(--accent); transition: width .2s ease; }
 
+/* Small screens: the desktop layout above is untouched; this only reflows it */
+@media (max-width: 820px) {
+  .column, .wide-column { width: calc(100% - 2.5rem); }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1rem 0 .5rem; }
+  .site-header { position: static; }
+  .site-header nav { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .site-header nav a { white-space: nowrap; padding: .4rem .75rem; }
+  .hero { margin-top: 0; }
+  .intro { grid-template-columns: 1fr; padding: 3.5rem 0 3.5rem; }
+  .intro h1, .tagline, .hero-actions, .intro-text { grid-column: 1; }
+  .intro h1 { font-size: clamp(3.5rem, 18vw, 5.5rem); }
+  .intro-text { grid-row: auto; margin-top: 2rem; }
+  .hero-actions { flex-wrap: wrap; }
+  .page-title { padding-top: 2rem; }
+  .prose { padding-top: 2rem; }
+  .section { grid-template-columns: 1fr; padding-top: 3.5rem; }
+  .section > :not(.section-head) { grid-column: 1; }
+  .section-head { position: static; grid-row: auto; flex-direction: row; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+  .entry:hover { padding-left: 0; }
+  .entry-top, .entry-sub { flex-direction: column; align-items: flex-start; gap: .35rem; }
+  .entry-right { text-align: left; white-space: normal; }
+  .entry-right .chips { justify-content: flex-start; }
+  .entry-top h3 { font-size: 1.45rem; }
+  .skills > div { grid-template-columns: 1fr; gap: .1rem; }
+  .contact-band { grid-template-columns: 1fr; margin-top: 4rem; row-gap: 1.5rem; }
+  .contact-band .button { grid-column: 1; grid-row: auto; justify-self: start; }
+  .site-footer { flex-direction: column; gap: .75rem; }
+  .site-footer a { margin: 0 1.25rem 0 0; }
+  .filters { flex-wrap: wrap; gap: .75rem 1.25rem; }
+  .resume-head { flex-direction: column; align-items: flex-start; gap: 0; }
+  .resume-controls { flex-wrap: wrap; gap: .75rem 1.5rem; }
+  .pdf-controls { grid-template-columns: 1fr 1fr; }
+  .pdf-controls p { grid-column: 1 / -1; grid-row: 1; }
+  .links { flex-wrap: wrap; gap: .5rem 1.5rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .page-main > * { animation: none; }
