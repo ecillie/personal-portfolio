@@ -35,9 +35,9 @@ export const siteContent = {
   skillGroups: [
     { label: 'Languages', items: ['Python', 'Java', 'SQL', 'JavaScript', 'TypeScript'] },
     { label: 'Data platforms', items: ['Databricks', 'PySpark', 'Delta Lake', 'PostgreSQL', 'SQLite'] },
-    { label: 'Building apps', items: ['React', 'Spring Boot', 'FastAPI', 'SQLAlchemy', 'Maven'] },
-    { label: 'Data and ML', items: ['pandas', 'NumPy', 'scikit-learn', 'statsmodels', 'Matplotlib', 'Econometrics'] },
-    { label: 'Delivery', items: ['Docker', 'Git', 'GitHub Actions', 'CI/CD', 'Linux'] },
-    { label: 'AI, cloud and dashboards', items: ['LangGraph', 'Azure Blob Storage', 'Grafana', 'Tableau', 'Excel'] },
+    { label: 'Building apps', items: ['React', 'Spring Boot', 'FastAPI', 'SQLAlchemy', 'Maven', 'JUnit'] },
+    { label: 'Data and ML', items: ['pandas', 'NumPy', 'scikit-learn', 'statsmodels', 'SciPy', 'Matplotlib', 'Econometrics'] },
+    { label: 'Delivery', items: ['Docker', 'Terraform', 'Git', 'GitHub Actions', 'CI/CD', 'Linux'] },
+    { label: 'AI, cloud and dashboards', items: ['LangGraph', 'Azure', 'Grafana', 'Tableau', 'Excel'] },
   ],
 };

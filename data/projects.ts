@@ -24,17 +24,18 @@ export const projects: Project[] = [
     problem:
       'Flight disruptions create operational costs for airlines and uncertainty for passengers. The goal is to test whether information available before departure can flag higher-risk flights early enough to support planning.',
     approach:
-      'Iteration one engineered flight features such as scheduled hour and airline, then compared supervised models using precision, recall, F1-score, and RMSE. Iteration two moves the data work to Databricks, where a Bronze, Silver, and Gold pipeline cleans the flight records and joins them with hourly airport weather. I checked that flight IDs stay unique and that the weather joins preserve the source flight count.',
+      'Iteration one used 2015 U.S. flight data to compare logistic regression, random forest, and XGBoost on cancellations, delays of 15 minutes or more, and delay length. Iteration two moves the data work to Databricks, where a Bronze, Silver, and Gold pipeline cleans the flight records and joins them with hourly airport weather. I checked that flight IDs stay unique and that the weather joins preserve the source flight count.',
     implementation: [
-      'Cleaned and normalized historical U.S. DOT flight records, with airport reference data.',
+      'Cleaned and normalized U.S. DOT flight records from 2023 to 2025, with airport reference data.',
       'Joined hourly airport weather observations to each flight, using time-zone-aware timestamps.',
       'Processed the data in Bronze, Silver, and Gold layers in Databricks, with validation, deduplication, and Delta Lake storage.',
-      'Engineered features, including airport traffic, for the delay and cancellation models.',
+      'Engineered features for the delay and cancellation models, including airport traffic, hub size, carrier business model, and weather at departure.',
+      'Scheduled a monthly GitHub Actions run that collects new weather and airport data, uploads it to Databricks, and starts the pipeline, replacing manual uploads.',
     ],
     results:
-      'Tree-based models improved recall but reduced precision. That tradeoff, together with prior research, identified weather as the main missing signal and motivated the second iteration.',
+      'In iteration one, the models caught more than half of the delayed and cancelled flights, but most of their warnings were false alarms, and none beat a simple baseline at predicting delay length. The paper concluded that the models needed better inputs, such as weather and airport congestion, which motivated the second iteration.',
     status:
-      'The data pipeline is built. I will add model results here as the weather-aware modeling work progresses.',
+      'The data pipeline is built, and weather and airport updates are scheduled monthly. I am now moving the flight records to one shared copy that this project and the route exit study both read, so the same data is not stored twice. Training models on the new features comes after that.',
     technologies: ['Python', 'SQL', 'PySpark', 'Databricks', 'Delta Lake', 'pandas', 'scikit-learn', 'Open-Meteo API', 'BTS Data'],
     github: 'https://github.com/ecillie/flight-delay-prediction',
   },
@@ -47,18 +48,20 @@ export const projects: Project[] = [
     problem:
       'Most research on low-cost carriers studies market entry. This project examines exit: what happens to fares and competition when that pressure is removed.',
     approach:
-      'The thesis used DOT DB1B fare data from 2021 Q1 to 2023 Q4 and a difference-in-differences model comparing treated Albany routes with control routes from Syracuse, with parallel-trends and spillover robustness tests. The expanded project combines T-100, DB1B, and On-Time Performance data, matches each Frontier, Spirit, and Allegiant exit with comparable control routes, and builds nine-quarter event windows: four quarters before, the exit quarter, and four after.',
+      'The thesis used DOT DB1B fare data from 2021 Q4 to 2023 Q4 and a difference-in-differences model comparing treated Albany routes with control routes from Syracuse, with parallel-trends and spillover robustness tests. The expanded project, still in progress, combines T-100, DB1B, and On-Time Performance data, matches each Frontier, Spirit, and Allegiant exit with comparable control routes, and builds nine-quarter event windows: four quarters before, the exit quarter, and four after.',
     implementation: [
       'Built route-quarter panels from multiple large BTS datasets.',
       'Detected eligible carrier-route exits and constructed matched control markets.',
       'Preserved marketing versus operating carrier attribution through explicit crosswalks.',
-      'Ran difference-in-differences, event-study, spillover, and robustness analyses.',
+      'Ran difference-in-differences, event-study, spillover, and robustness analyses for the thesis.',
       'Scored airlines on a business-model spectrum built from six indices and 20 product and organizational measures.',
+      'Reorganized separate research scripts into one command-line pipeline, so each study runs through the same download, cleaning, modeling, and reporting stages.',
+      'Rebuilt the thesis from freshly downloaded source data to confirm it can be reproduced. The rebuilt summary, regression, and robustness tables match the published ones.',
     ],
     results:
-      'The Albany thesis found an approximately 7.15% fare increase relative to matched Syracuse routes after Frontier exited, consistent in magnitude with findings on low-cost carrier entry. The expanded study covers 87 Frontier, Spirit, and Allegiant route exits from 2021 to 2025. After an exit, average fares rose by about 0.10 to 0.16 log points relative to matched control routes, depending on the specification, while passengers and departures fell. These are descriptive comparisons: the control design does not establish causal identification.',
+      'The Albany thesis found an approximately 7.15% fare increase relative to matched Syracuse routes after Frontier exited, consistent in magnitude with findings on low-cost carrier entry. The expanded study of Frontier, Spirit, and Allegiant exits is still in progress, so I am not reporting results from it yet.',
     status:
-      'The 87-exit matched event study, the thesis robustness checks, the business-model scores, and a combined flight panel linking On-Time, T-100, DB1B, and exit data are built.',
+      'The thesis and its rebuild are complete. The expanded event study of route exits across Frontier, Spirit, and Allegiant is in progress.',
     technologies: ['Python', 'pandas', 'NumPy', 'statsmodels', 'SciPy', 'Matplotlib', 'BTS T-100', 'DB1B', 'On-Time Performance Data'],
     github: 'https://github.com/ecillie/airline-route-exit-pricing',
   },
@@ -66,22 +69,23 @@ export const projects: Project[] = [
     slug: 'fbo-operations-platform',
     title: 'FBO Operations Platform',
     shortDescription:
-      'Architecture and database design for a full-stack platform that coordinates aircraft visits, parking, services, fuel, and staff at an airport FBO.',
-    focus: ['Full-stack architecture', 'Airport operations'],
+      'Full-stack platform, in development, that coordinates aircraft visits, parking, services, fuel, and staff at an airport FBO.',
+    focus: ['Full-stack development', 'Airport operations'],
     problem:
       'Fixed base operators (FBOs) coordinate aircraft movement, ramp space, fueling, services, equipment, and personnel in real time. Disconnected systems and manual handoffs make that activity hard to track, assign, and audit when plans change.',
     approach:
-      'React and TypeScript frontend, a modular Java Spring Boot backend, and PostgreSQL for operational data. The design emphasizes transactional consistency, auditability, role-based workflows, and a staged path from local development to production.',
+      'A React and TypeScript frontend, a modular Java Spring Boot backend, and PostgreSQL for operational data. The rules put correctness first: a parking spot cannot be given to two aircraft at once, fuel movements go into an append-only ledger, and every action is checked against the user’s role.',
     implementation: [
-      'Mapped MVP actors, airport workflows, and operational data flows.',
-      'Designed the PostgreSQL relational model and schema baseline.',
-      'Defined frontend, backend, API, security, deployment, and observability boundaries.',
-      'Translated the architecture into a testable solo-developer implementation plan.',
+      'Designed the PostgreSQL schema and manage it with Flyway migrations.',
+      'Built backend services for aircraft visits, parking, service requests, task dispatch, worker shifts, and fuel inventory, with module boundaries checked by Spring Modulith.',
+      'Added sign-in through OpenID Connect, role-based permissions, and an append-only audit log.',
+      'Published an OpenAPI contract and generated the frontend’s typed API client from it.',
+      'Built the React application shell with sign-in, navigation, and permission-aware pages.',
     ],
     results:
-      'The architecture and database foundation cover aircraft visits, parking assignment, services, fuel inventory, workforce scheduling, and dispatch. Database, API, security, deployment, testing, and recovery decisions are documented before application code.',
+      'Staff sign-in works in the browser, and airport settings can be read and saved through the API; the settings screen is still to come. I built this path first to prove login, permissions, and audit logging before adding the daily ramp workflows. The backend rules for those workflows are written but not yet available through the API.',
     status:
-      'Architecture and the database baseline are complete. Application and infrastructure implementation are next.',
+      'In active development. It runs locally and is not deployed; hosting is deliberately outside the first version. Next are the API endpoints and screens for daily ramp work.',
     technologies: [
       'Java',
       'Spring Boot',
@@ -91,12 +95,13 @@ export const projects: Project[] = [
       'PostgreSQL',
       'Spring Data JPA',
       'Flyway',
+      'OpenAPI',
+      'TanStack Query',
       'Vite',
       'Material UI',
       'Docker',
       'GitHub Actions',
     ],
-    technologyLabel: 'Planned stack',
     github: 'https://github.com/ecillie/fbo-operations-platform',
   },
   {
@@ -108,17 +113,17 @@ export const projects: Project[] = [
     problem:
       'Judging whether a contract is worth its cap hit starts with a consistent measure of what a player contributes. That measure needs clean historical statistics, contract, and salary-cap data from several public sources, joined at the player-season level.',
     approach:
-      'Ingestion pipelines load NHL, MoneyPuck, CapSpace, and AHL data into PostgreSQL. Each player-season gets a hockey value: Game Score per 60 above replacement multiplied by time-on-ice hours. A gradient-boosted scikit-learn model projects next-season hockey value for skaters. FastAPI serves the data and projections to a React and TypeScript interface, and Terraform deploys the stack to Azure in separate nonprod and prod environments.',
+      'Ingestion pipelines load NHL, MoneyPuck, CapSpace, CapWages, and AHL data into PostgreSQL. Each player-season gets a hockey value: Game Score per 60 above replacement multiplied by time-on-ice hours. A gradient-boosted scikit-learn model projects next-season hockey value for skaters. FastAPI serves the data and projections to a React and TypeScript interface, and Terraform deploys the stack to Azure in separate nonprod and prod environments.',
     implementation: [
-      'Ingested player statistics, rosters, contracts, and schedules from NHL, MoneyPuck, CapSpace, and AHL feeds.',
+      'Ingested player statistics, rosters, contracts, and schedules from NHL, MoneyPuck, CapSpace, CapWages, and AHL sources.',
       'Modeled players, contracts, seasons, and teams in PostgreSQL with SQLAlchemy and Alembic migrations.',
       'Trained a gradient-boosted skater model on replacement-level features to project next-season hockey value.',
       'Deployed the API and ingestion job as Docker containers on Azure Container Apps and the React frontend on Azure Static Web Apps, with releases through GitHub Actions.',
     ],
     results:
-      'Player pages show current hockey value, the next-season projection, contract and cap-hit history, and season-by-season statistics. Team pages show rosters, contracts, and cap totals.',
+      'Player pages show current hockey value, the next-season projection, contract and cap-hit history, and season-by-season statistics. Team pages show rosters, contracts, and cap totals, and a comparison page puts two to four players side by side.',
     status:
-      'Version 1.0.3 runs on Azure as of December 2026. Planned work includes scheduled data updates and salary and contract-value models that compare projected value with cap hit.',
+      'Version 1.0.3 runs on Azure as of December 2026, with statistics through the 2025–26 season. Version 1.0.4, in progress, reworks data loading so that updates can run on a schedule instead of by hand. Salary models that compare projected value with cap hit are planned after that.',
     technologies: [
       'Python',
       'FastAPI',
@@ -177,6 +182,7 @@ export const otherProjects: OtherProject[] = [
       'Led a three-person research team studying whether NHL players outperform their career baselines in contract years. Consolidated more than 70 datasets, ran fixed-effects regressions on 2008 to 2024 data, and found no statistically significant increase. Produced a 30-page paper and a 50-minute presentation.',
     status: 'Completed June 2025',
     technologies: ['Python', 'pandas', 'Econometrics'],
+    link: '/blog/nhl-contract-year-performance',
   },
   {
     title: 'U.S. Airline Industry Analysis',
@@ -184,6 +190,7 @@ export const otherProjects: OtherProject[] = [
       'Analyzed airline market concentration at the national, airport, and route levels using HHI and CR4, and evaluated major mergers using antitrust and competition frameworks. Identified hub dominance and route-level competition as primary drivers of pricing power.',
     status: 'Completed March 2026',
     technologies: ['HHI', 'CR4', 'Economics research'],
+    link: '/blog/commercial-aviation-industry-report',
   },
 ];
 
