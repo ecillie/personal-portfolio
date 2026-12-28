@@ -13,7 +13,7 @@ export const experience: ExperienceItem[] = [
   {
     period: 'June 2026 to present',
     role: 'Software Engineer I',
-    organization: 'LexisNexis Risk Solutions',
+    organization: 'LexisNexis Risk Solutions, Insurance Analytics Platform Team',
     location: 'Alpharetta, GA',
     bullets: [
       'Research and implement CI/CD pipeline automation with senior engineers to modernize and streamline the software release process.',
@@ -26,7 +26,7 @@ export const experience: ExperienceItem[] = [
   {
     period: 'May to July 2025',
     role: 'Software Engineer Intern',
-    organization: 'LexisNexis Risk Solutions',
+    organization: 'LexisNexis Risk Solutions, Risk Defense Platform Team',
     location: 'Alpharetta, GA',
     bullets: [
       'Tuned Azure Blob Storage concurrency and block sizes through load testing to improve throughput and reduce timeouts.',
